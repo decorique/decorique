@@ -234,6 +234,7 @@ def foot():
   <a href="{wa_link('Hi Decorique! I have a question about a birthday setup.')}" rel="noopener">WhatsApp +91 86678 28159</a>
   <a href="{INSTAGRAM}" rel="noopener">Instagram</a>
   <span>Chennai, Tamil Nadu</span>
+  <span>Open every day, 8 am to 11 pm</span>
 </footer>
 </body>
 </html>
@@ -320,7 +321,7 @@ def build_areas():
         breadcrumb_ld(p)]}
     msg = "Hi Decorique! I'd like to plan a birthday surprise in "
     out = [head(p, ld), crumbs(p), hero(p, msg)]
-    out.append("<section>\n  <h2>Areas we cover</h2>\n  <p>We travel to you with everything we need. These are the areas we set up in most often. If yours isn't listed, message us; if it's in or near Chennai, we can usually make it work.</p>\n")
+    out.append("<section>\n  <h2>Areas we cover</h2>\n  <p>We travel to you with everything we need. We cover every part of Chennai. These are some of the areas we set up in; if yours isn't listed, we still come to you.</p>\n")
     out.append('  <ul class="areas">' + "".join(f"<li>{e(a)}</li>" for a in AREAS) + "</ul>\n</section>\n")
     out.append("<section>\n  <h2>Where we set up</h2>\n  <ul class=\"list\">"
                "<li><strong>Homes and flats</strong>Bedrooms, living rooms and balconies, set up while they're out.</li>"
