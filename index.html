@@ -6,25 +6,28 @@
 <title>Decorique · Birthday decor and gifts in Chennai</title>
 <meta name="description" content="Decorique designs birthday surprise decor and handmade gifts in Chennai, built around one person. Concept and quote in 24 hours. Made by friends, for friends.">
 <meta name="theme-color" content="#4D1024">
-<link rel="canonical" href="https://decorique.github.io/decorique/">
+<link rel="canonical" href="https://decorique.club/">
 <link rel="icon" type="image/svg+xml" href="img/seal.svg">
 <link rel="apple-touch-icon" href="img/seal.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Decorique">
 <meta property="og:title" content="Decorique · Made by friends, for friends">
 <meta property="og:description" content="Birthday surprise decor and handmade gifts in Chennai. Concept and quote in 24 hours.">
-<meta property="og:url" content="https://decorique.github.io/decorique/">
-<meta property="og:image" content="https://decorique.github.io/decorique/img/tentnight.jpg">
+<meta property="og:url" content="https://decorique.club/">
+<meta property="og:image" content="https://decorique.club/img/tentnight.jpg">
 <meta property="og:image:width" content="1100">
 <meta property="og:image:height" content="825">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Decorique","description":"Birthday surprise decor and handmade gifts in Chennai.","url":"https://decorique.club/","image":"https://decorique.club/img/tentnight.jpg","logo":"https://decorique.club/img/seal.svg","telephone":"+91-86678-28159","priceRange":"₹₹","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Chennai"},"sameAs":["https://www.instagram.com/decorique/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<!-- fonts load without blocking the first paint (the hero no longer waits for Google Fonts) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"></noscript>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="scenes/stage.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js":"sha384-ZGqh+dJjt6z9NHsWYYt+TPDFj8y+2If7naI6a6AkkyNZyH51CVS3HTWFh0njp4k6"}}</script>
 <style>
 /* Decorique: the page is the birthday card. Wine ground, paper card, coral for the action. */
 :root{
@@ -227,6 +230,13 @@ main{position:relative;z-index:2;background:var(--field)}
 .tile:nth-child(8n+5) figcaption{background:var(--gold)}
 .tile:nth-child(8n+8) figcaption{background:var(--paper)}
 
+/* testimonials */
+.said-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:48px}
+.said figure{margin:0;background:var(--paper);color:var(--ink);padding:26px 24px}
+.said blockquote{margin:0 0 14px;font:400 var(--s-lead)/1.3 var(--display)}
+.said figcaption{font-size:var(--s-small);color:var(--ink-soft);font-weight:600}
+.gift-t b:empty,.item .row b:empty{display:none}
+
 /* letter */
 .letter-wrap{background:var(--accent);margin-top:var(--gap-section);padding:clamp(96px,11vw,176px) var(--m);display:grid;justify-items:center}
 .letter{width:min(680px,100%);background:var(--paper);color:var(--ink);padding:clamp(28px,5vw,64px) clamp(24px,5vw,64px) 52px;
@@ -333,6 +343,8 @@ footer{position:relative;z-index:1;background:var(--field-deep);padding:clamp(56
 .js .wafab:not(.shown){opacity:0;visibility:hidden;pointer-events:none;transform:translateY(24px)}
 .wafab{transition-property:opacity,transform,background-color,visibility}
 
+.vpause{position:absolute;right:8px;bottom:8px;z-index:2;width:36px;height:36px;display:grid;place-items:center;border:0;background:rgba(58,10,26,.72);color:var(--paper);font-size:12px;cursor:pointer}
+.vpause:hover{background:var(--ink)}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none;visibility:hidden}
 /* ===== 3D balloons around the hero card ===== */
 .balloons{position:absolute;inset:0;z-index:1;display:none}
@@ -477,6 +489,8 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
   .card{--r:22px}
   .card h1 .l1,.card h1 .l2{transform:none}
   .card .acts{flex-direction:column;width:100%}
+  .facts{flex-direction:column;gap:8px}
+  .facts li::before{content:"";width:10px;height:10px;background:var(--accent);transform:rotate(45deg);flex:none}
   .card .acts .btn{width:100%}
   .perf{margin-top:44px}
   .wish .in{grid-template-columns:1fr 88px}
@@ -498,7 +512,7 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
   .fq{min-height:88px;padding:18px 20px 30px}
   .fa p{padding:0 20px 28px;font-size:var(--s-body)}
   footer{position:relative}
-  .wafab{left:16px;right:16px;justify-content:center}
+  .wafab{right:12px;min-height:48px;padding:0 16px}
   .letter-wrap{padding:72px 0}
   .letter,.stub{width:100%}
 }
@@ -531,18 +545,6 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
   <section class="hero" id="hero" aria-label="Decorique">
     <div class="balloons" id="balloons" aria-hidden="true"></div>
     <p class="pophint" id="popHint" aria-hidden="true">Go on, pop a balloon.</p>
-    <div class="garland" data-garland aria-label="Polaroids from real Decorique birthdays. Tap one to turn it over.">
-      <button type="button" class="gp" style="--len:6px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/tentnight.jpg" alt="Birthday girl with a candlelit cake in a beach tent" width="1100" height="825" style="object-position:45% 50%"><span>Beach tent</span></span><span class="bk">A tent of candles on the beach, and a Ferris wheel of her photos.</span></span></button>
-      <button type="button" class="gp" style="--len:30px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/rooftop.jpg" alt="Rooftop with fairy lights, red and white balloons and rose petals" width="1050" height="1400"><span>Rooftop, 20th</span></span><span class="bk">An empty terrace, until now. Petals, lights and her favourite people.</span></span></button>
-      <button type="button" class="gp" style="--len:14px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/racing.jpg" alt="Racing-pit setup with red curtains, a bike and a cake" width="1050" height="1400"><span>Racing pit</span></span><span class="bk">Checkered flags and a speed-limit 21 sign for a bike lover.</span></span></button>
-      <button type="button" class="gp" style="--len:40px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/vogue-cover.jpg" alt="A Vogue magazine cover with the birthday girl on an easel" width="1050" height="1400"><span>Vogue, 21st</span></span><span class="bk">She got her own magazine cover. Issue no. 21.</span></span></button>
-      <button type="button" class="gp" style="--len:8px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/redroom-portrait.jpg" alt="Birthday girl in a red and black room of hanging balloons" width="788" height="1400" style="object-position:50% 30%"><span>Red &amp; black</span></span><span class="bk">Red, black, white. Balloons hung at different heights.</span></span></button>
-      <button type="button" class="gp" style="--len:34px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/tent-gift.jpg" alt="Birthday girl holding up a photo gift in a fairy-light tent" width="787" height="1400" style="object-position:50% 40%"><span>Gift after gift</span></span><span class="bk">One gift at a time, in a tent of fairy lights.</span></span></button>
-      <button type="button" class="gp" style="--len:12px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/fireworks.jpg" alt="Fireworks over a rooftop birthday" width="1050" height="1400" style="object-position:50% 30%"><span>Fireworks</span></span><span class="bk">Her night ended with the sky lit up.</span></span></button>
-      <button type="button" class="gp" style="--len:28px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/spider-room.jpg" alt="Spider-Man themed room with black, red and yellow balloons" width="1050" height="1400"><span>Spider room</span></span><span class="bk">A spider-themed room and a surprise from above.</span></span></button>
-      <button type="button" class="gp" style="--len:4px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/scrapbook.jpg" alt="A handmade scrapbook with stickers and a teddy among candles" width="1050" height="1400"><span>Scrapbook</span></span><span class="bk">We didn't buy her a gift. We made one, page by page.</span></span></button>
-    </div>
-
     <div class="card" id="heroCard">
       <img class="seal" src="img/seal.svg" alt="Decorique seal: birthday decor and gifting, made by friends, for friends" width="128" height="128">
       <h1 class="q" style="--s:.5s"><span class="l1">Made by friends,</span><span class="l2">for friends.</span></h1>
@@ -570,6 +572,18 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
         <a class="btn" id="cgo" href="#book">Plan their surprise <span class="ar" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
+    <!-- the polaroid string sits after the card in the page order so keyboard users reach "Plan a surprise" first; it is still drawn at the top -->
+    <div class="garland" data-garland role="group" aria-label="Polaroids from real Decorique birthdays. Tap one to turn it over.">
+      <button type="button" class="gp" aria-pressed="false" style="--len:6px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/tentnight.webp" alt="Birthday girl with a candlelit cake in a beach tent" width="480" height="360" decoding="async" style="object-position:45% 50%"><span>Beach tent</span></span><span class="bk">A tent of candles on the beach, and a Ferris wheel of her photos.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:30px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/rooftop.webp" alt="Rooftop with fairy lights, red and white balloons and rose petals" width="360" height="480" decoding="async"><span>Rooftop, 20th</span></span><span class="bk">An empty terrace, until now. Petals, lights and her favourite people.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:14px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/racing.webp" alt="Racing-pit setup with red curtains, a bike and a cake" width="360" height="480" decoding="async"><span>Racing pit</span></span><span class="bk">Checkered flags and a speed-limit 21 sign for a bike lover.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:40px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/vogue-cover.webp" alt="A Vogue magazine cover with the birthday girl on an easel" width="360" height="480" decoding="async"><span>Vogue, 21st</span></span><span class="bk">She got her own magazine cover. Issue no. 21.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:8px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/redroom-portrait.webp" alt="Birthday girl in a red and black room of hanging balloons" width="360" height="640" decoding="async" style="object-position:50% 30%"><span>Red &amp; black</span></span><span class="bk">Red, black, white. Balloons hung at different heights.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:34px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/tent-gift.webp" alt="Birthday girl holding up a photo gift in a fairy-light tent" width="360" height="640" decoding="async" style="object-position:50% 40%"><span>Gift after gift</span></span><span class="bk">One gift at a time, in a tent of fairy lights.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:12px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/fireworks.webp" alt="Fireworks over a rooftop birthday" width="360" height="480" decoding="async" style="object-position:50% 30%"><span>Fireworks</span></span><span class="bk">Her night ended with the sky lit up.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:28px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/spider-room.webp" alt="Spider-Man themed room with black, red and yellow balloons" width="360" height="480" decoding="async"><span>Spider room</span></span><span class="bk">A spider-themed room and a surprise from above.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:4px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/scrapbook.webp" alt="A handmade scrapbook with stickers and a teddy among candles" width="360" height="480" decoding="async"><span>Scrapbook</span></span><span class="bk">We didn't buy her a gift. We made one, page by page.</span></span></button>
+    </div>
   </section>
 
   <section class="sec" id="how">
@@ -584,13 +598,13 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
       </div>
     </div>
     <div class="prog" aria-hidden="true"><i id="mBar"></i></div>
-    <ol class="moments" id="moments" style="list-style:none" aria-label="How a Decorique birthday comes together">
+    <ol class="moments" id="moments" style="list-style:none" tabindex="0" aria-label="How a Decorique birthday comes together">
       <li class="mo" style="--g:72px"><h3>It starts with a question</h3><p>Date, place, budget, and one thing: what are they obsessed with?</p><div class="sp"></div><div class="ph"><img src="img/chart.jpg" alt="Chart board of photos, doodles and handwritten notes" width="825" height="1100" loading="lazy"></div></li>
       <li class="mo" style="--g:136px"><h3>Within 24 hours</h3><p>You get a mood image and a quote. Nothing is charged yet.</p><div class="sp"></div><div class="ph"><img src="img/movie.jpg" alt="TV room styled as a film premiere with film strips and balloons" width="1100" height="825" loading="lazy" style="object-position:62% 50%"></div></li>
       <li class="mo" style="--g:96px"><h3>You lock the date</h3><p>A 50% advance holds your slot. The balance is due on the day.</p><div class="sp"></div><div class="ph"><img src="img/rooftop-gifts.jpg" alt="Wrapped gifts and a chart board laid out on a rug among rose petals" width="1050" height="1400" loading="lazy"></div></li>
       <li class="mo" style="--g:48px"><h3>We build it</h3><p>Gifts are made 3 to 5 days ahead. Decor goes up 2 to 3 hours before the surprise.</p><div class="sp"></div><div class="ph"><video src="img/v-racing.mp4" poster="img/v-racing.jpg" muted loop playsinline preload="none" aria-label="A racing-pit setup being finished: red curtains, fairy lights and a bike"></video></div></li>
       <li class="mo" style="--g:120px"><h3>The reveal</h3><p>You walk them in. We capture photos and a reel, with your permission.</p><div class="sp"></div><div class="ph"><video src="img/v-walkin.mp4" poster="img/v-walkin.jpg" muted loop playsinline preload="none" aria-label="The door opens and the birthday girl walks into her fairy-light tent"></video></div></li>
-      <li class="mo" style="--g:80px"><h3>The day after</h3><p>We check in, and a friend you refer gets a discount, same as you.</p><div class="sp"></div><div class="ph"><img src="img/squad.jpg" alt="Friends together under the fairy lights after a rooftop surprise" width="1400" height="1050" loading="lazy"></div></li>
+      <li class="mo" style="--g:80px"><h3>The day after</h3><p>We check in, and a friend you refer gets a discount, same as you.</p><!-- TODO(referral): say how much and how to claim it (e.g. mention the referrer's name in the booking). --><div class="sp"></div><div class="ph"><img src="img/squad.jpg" alt="Friends together under the fairy lights after a rooftop surprise" width="1400" height="1050" loading="lazy"></div></li>
     </ol>
   </section>
 
@@ -616,17 +630,17 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
         <div class="grp" data-rv>
           <h3>Decor and events</h3>
           <a class="item" href="#book" data-pick="Decor Basic">
-            <span class="row">Decor Basic</span>
+            <span class="row">Decor Basic<b data-from="Decor Basic"></b></span>
             <span class="d">One themed wall or corner styled around what they love: balloons, props and lights, set up 2 to 3 hours before, photos and a reel shared with you.</span>
             <span class="go">Ask for a quote &rarr;</span>
           </a>
           <a class="item" href="#book" data-pick="Decor Signature">
-            <span class="row">Decor Signature</span>
+            <span class="row">Decor Signature<b data-from="Decor Signature"></b></span>
             <span class="d">A full room, terrace or tent, from backdrop to table: balloon garland, lighting, table styling and a corner made for photos.</span>
             <span class="go">Ask for a quote &rarr;</span>
           </a>
           <a class="item" href="#book" data-pick="Full event">
-            <span class="row">Full event</span>
+            <span class="row">Full event<b data-from="Full event"></b></span>
             <span class="d">Decor, gifts and the whole day, set up and taken down by us. Quoted after a short chat; limited dates each month.</span>
             <span class="go">Ask for a quote &rarr;</span>
           </a>
@@ -636,12 +650,12 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
         <div class="grp" data-rv style="--d:.08s">
           <h3>Customised gifts</h3>
           <a class="item" href="#book" data-pick="Polaroid set">
-            <span class="row">Polaroid set</span>
+            <span class="row">Polaroid set<b data-from="Polaroid set"></b></span>
             <span class="d">Polaroids made from your photos, each with a caption you pick.</span>
             <span class="go">Ask for a quote &rarr;</span>
           </a>
           <a class="item" href="#book" data-pick="Chart board">
-            <span class="row">Chart board</span>
+            <span class="row">Chart board<b data-from="Chart board"></b></span>
             <span class="d">Their story told on one board, in the style of a "Chapter 20" birthday.</span>
             <span class="go">Ask for a quote &rarr;</span>
           </a>
@@ -653,8 +667,8 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
         </div>
         <div class="grp" data-rv style="--d:.16s">
           <h3>Extras</h3>
-          <div class="item" style="cursor:default"><span class="row">Balloon bouquet</span></div>
-          <div class="item" style="cursor:default"><span class="row">Photo corner</span></div>
+          <a class="item" href="#book" data-extra="Balloon bouquet"><span class="row">Balloon bouquet<b data-from="Balloon bouquet"></b></span><span class="go">Add to my booking &rarr;</span></a>
+          <a class="item" href="#book" data-extra="Photo corner"><span class="row">Photo corner<b data-from="Photo corner"></b></span><span class="go">Add to my booking &rarr;</span></a>
         </div>
       </div>
       <p class="note" data-rv>Quotes cover Chennai, and materials for custom themes are included. Nothing is charged until you confirm.</p>
@@ -683,15 +697,16 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
     </div>
 
     <div class="gift-grid" data-stagger>
-      <article class="gift"><div class="ph"><img src="img/gift-polaroid.jpg" alt="Polaroids tied with red bows, pegged along a birthday tent" width="952" height="1188" loading="lazy"></div><div class="gift-t"><h3>Polaroid set</h3></div><p>Polaroids from your photos, each with a caption you pick.</p><a class="btn ink" href="#book" data-pick="Polaroid set">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><img src="img/gift-tshirt.jpg" alt="White T-shirt with a Spider-Man portrait hand-painted on the back" width="517" height="684" loading="lazy"></div><div class="gift-t"><h3>Hand-painted T-shirt</h3></div><p>One of one, painted by hand: no prints, no stickers. Any design, any size.</p><a class="btn ink" href="#book" data-pick="Hand-painted T-shirt">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><img src="img/chart-long.jpg" alt="A long black chart board of photos, doodles and handwritten notes" width="1050" height="1400" loading="lazy"></div><div class="gift-t"><h3>Chart board</h3></div><p>Their story on one board, letter by letter, photo by photo.</p><a class="btn ink" href="#book" data-pick="Chart board">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><img src="img/scrapbook.jpg" alt="Handmade scrapbook with stickers, photos and a teddy" width="1050" height="1400" loading="lazy"></div><div class="gift-t"><h3>Scrapbook</h3></div><p>Page after page of photos and notes, with memories that pop up.</p><a class="btn ink" href="#book" data-pick="Scrapbook">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><img src="img/hamper.jpg" alt="Gift hamper of teddies, letters, a scrapbook, a bouquet and small gifts" width="1400" height="1050" loading="lazy" style="object-position:40% 50%"></div><div class="gift-t"><h3>Gift hamper</h3></div><p>Teddies, letters and their favourite things, packed as one.</p><a class="btn ink" href="#book" data-pick="Gift hamper">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><img src="img/gift-box.jpg" alt="Gift box with a watch, a framed photo and a handwritten letter" width="960" height="1280" loading="lazy"></div><div class="gift-t"><h3>Gift box with a letter</h3></div><p>Their present, a framed photo and a handwritten letter, boxed.</p><a class="btn ink" href="#book" data-pick="Gift box with a letter">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><img src="img/bouquet-lilies.jpg" alt="Birthday girl smiling at her handmade bouquet of purple and white lilies in black and gold wrap" width="960" height="1280" loading="lazy" style="object-position:55% 58%"></div><div class="gift-t"><h3>Themed bouquet</h3></div><p>Handmade flowers in their favourite colour, wrapped to match.</p><a class="btn ink" href="#book" data-pick="Themed bouquet">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><video src="img/v-scrapbook.mp4" poster="img/v-scrapbook.jpg" muted loop playsinline preload="none" aria-label="Hands opening a handmade memory box of photos and notes"></video></div><div class="gift-t"><h3>Memory box</h3></div><p>A box that opens into photos, notes and little surprises.</p><a class="btn ink" href="#book" data-pick="Scrapbook">Ask for a quote</a></article>
-      <article class="gift"><div class="ph"><img src="img/beach-gifts.jpg" alt="Gifts laid out among candles: a scrapbook, a teddy and photo frames" width="1050" height="1400" loading="lazy"></div><div class="gift-t"><h3>Polaroid tree</h3></div><p>A little tree that grows polaroids, one memory per branch.</p><a class="btn ink" href="#book" data-pick="Polaroid tree">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><img src="img/gift-polaroid.jpg" alt="Polaroids tied with red bows, pegged along a birthday tent" width="952" height="1188" loading="lazy"></div><div class="gift-t"><h3>Polaroid set</h3><b data-from="Polaroid set"></b></div><p>Polaroids from your photos, each with a caption you pick.</p><a class="btn ink" href="#book" data-pick="Polaroid set">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><img src="img/gift-tshirt.jpg" alt="White T-shirt with a Spider-Man portrait hand-painted on the back" width="517" height="684" loading="lazy"></div><div class="gift-t"><h3>Hand-painted T-shirt</h3><b data-from="Hand-painted T-shirt"></b></div><p>One of one, painted by hand: no prints, no stickers. Any design, any size.</p><a class="btn ink" href="#book" data-pick="Hand-painted T-shirt">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><img src="img/chart-long.jpg" alt="A long black chart board of photos, doodles and handwritten notes" width="1050" height="1400" loading="lazy"></div><div class="gift-t"><h3>Chart board</h3><b data-from="Chart board"></b></div><p>Their story on one board, letter by letter, photo by photo.</p><a class="btn ink" href="#book" data-pick="Chart board">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><img src="img/scrapbook.jpg" alt="Handmade scrapbook with stickers, photos and a teddy" width="1050" height="1400" loading="lazy"></div><div class="gift-t"><h3>Scrapbook</h3><b data-from="Scrapbook"></b></div><p>Page after page of photos and notes, with memories that pop up.</p><a class="btn ink" href="#book" data-pick="Scrapbook">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><img src="img/hamper.jpg" alt="Gift hamper of teddies, letters, a scrapbook, a bouquet and small gifts" width="1400" height="1050" loading="lazy" style="object-position:40% 50%"></div><div class="gift-t"><h3>Gift hamper</h3><b data-from="Gift hamper"></b></div><p>Teddies, letters and their favourite things, packed as one.</p><a class="btn ink" href="#book" data-pick="Gift hamper">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><img src="img/gift-box.jpg" alt="Gift box with a watch, a framed photo and a handwritten letter" width="960" height="1280" loading="lazy"></div><div class="gift-t"><h3>Gift box with a letter</h3><b data-from="Gift box with a letter"></b></div><p>Their present, a framed photo and a handwritten letter, boxed.</p><a class="btn ink" href="#book" data-pick="Gift box with a letter">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><img src="img/bouquet-lilies.jpg" alt="Birthday girl smiling at her handmade bouquet of purple and white lilies in black and gold wrap" width="960" height="1280" loading="lazy" style="object-position:55% 58%"></div><div class="gift-t"><h3>Themed bouquet</h3><b data-from="Themed bouquet"></b></div><p>Handmade flowers in their favourite colour, wrapped to match.</p><a class="btn ink" href="#book" data-pick="Themed bouquet">Ask for a quote</a></article>
+      <article class="gift"><div class="ph"><video src="img/v-scrapbook.mp4" poster="img/v-scrapbook.jpg" muted loop playsinline preload="none" aria-label="Hands opening a handmade memory box of photos and notes"></video></div><div class="gift-t"><h3>Memory box</h3><b data-from="Memory box"></b></div><p>A box that opens into photos, notes and little surprises.</p><a class="btn ink" href="#book" data-pick="Memory box">Ask for a quote</a></article>
+      <!-- TODO(photo): this picture shows a scrapbook and teddy, not a polaroid tree. Swap in a real polaroid-tree photo. -->
+      <article class="gift"><div class="ph"><img src="img/beach-gifts.jpg" alt="Gifts laid out among candles: a scrapbook, a teddy and photo frames" width="1050" height="1400" loading="lazy"></div><div class="gift-t"><h3>Polaroid tree</h3><b data-from="Polaroid tree"></b></div><p>A little tree that grows polaroids, one memory per branch.</p><a class="btn ink" href="#book" data-pick="Polaroid tree">Ask for a quote</a></article>
     </div>
     <p class="gifts-note" data-rv>Gifts are made 3 to 5 days ahead; give us a week for scrapbooks and hampers. Gifts can be picked up or delivered in Chennai, with or without a decor setup.</p>
   </section>
@@ -739,13 +754,18 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
     </div>
   </section>
 
+  <section class="sec said" id="said" hidden aria-labelledby="saidH">
+    <h2 id="saidH">What people said</h2>
+    <div class="said-list" id="saidList"></div>
+  </section>
+
   <section class="letter-wrap" id="story">
-    <div class="garland team" data-garland aria-label="The Decorique friends. Tap a photo to turn it over.">
-      <button type="button" class="gp" style="--len:10px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/team-1.jpg" alt="One of the Decorique friends at a cafe" width="1050" height="1400" loading="lazy"><span>Made</span></span><span class="bk">One of the Decorique friends.</span></span></button>
-      <button type="button" class="gp" style="--len:36px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/team-2.jpg" alt="One of the Decorique friends" width="1050" height="1400" loading="lazy"><span>by</span></span><span class="bk">One of the Decorique friends.</span></span></button>
-      <button type="button" class="gp" style="--len:42px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/team-3.jpg" alt="One of the Decorique friends in a green saree" width="1050" height="1400" loading="lazy"><span>friends,</span></span><span class="bk">One of the Decorique friends.</span></span></button>
-      <button type="button" class="gp" style="--len:12px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/team-4.jpg" alt="One of the Decorique friends by the sea" width="1050" height="1400" loading="lazy" style="object-position:50% 30%"><span>for</span></span><span class="bk">One of the Decorique friends.</span></span></button>
-      <button type="button" class="gp" style="--len:30px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/team-5.jpg" alt="One of the Decorique friends at a cafe with flowers" width="1050" height="1400" loading="lazy"><span>friends.</span></span><span class="bk">One of the Decorique friends.</span></span></button>
+    <div class="garland team" data-garland role="group" aria-label="The Decorique friends. Tap a photo to turn it over.">
+      <button type="button" class="gp" aria-pressed="false" style="--len:10px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/team-1.webp" alt="One of the Decorique friends at a cafe" width="360" height="480" decoding="async" loading="lazy"><span>Made</span></span><span class="bk">One of the Decorique friends.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:36px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/team-2.webp" alt="One of the Decorique friends" width="360" height="480" decoding="async" loading="lazy"><span>by</span></span><span class="bk">One of the Decorique friends.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:42px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/team-3.webp" alt="One of the Decorique friends in a green saree" width="360" height="480" decoding="async" loading="lazy"><span>friends,</span></span><span class="bk">One of the Decorique friends.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:12px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/team-4.webp" alt="One of the Decorique friends by the sea" width="360" height="480" decoding="async" loading="lazy" style="object-position:50% 30%"><span>for</span></span><span class="bk">One of the Decorique friends.</span></span></button>
+      <button type="button" class="gp" aria-pressed="false" style="--len:30px"><span class="thread"></span><span class="peg"></span><span class="in"><span class="fr"><img src="img/thumb/team-5.webp" alt="One of the Decorique friends at a cafe with flowers" width="360" height="480" decoding="async" loading="lazy"><span>friends.</span></span><span class="bk">One of the Decorique friends.</span></span></button>
     </div>
     <article class="letter" data-rv>
       <h2>Why we do this</h2>
@@ -793,6 +813,7 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
                 <option>Chart board</option>
                 <option>Hand-painted T-shirt</option>
                 <option>Scrapbook</option>
+                <option>Memory box</option>
                 <option>Gift hamper</option>
                 <option>Gift box with a letter</option>
                 <option>Themed bouquet</option>
@@ -802,7 +823,6 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
             </select>
           </label>
           <fieldset class="extras"><legend>Add extras</legend>
-            <label class="chk" for="x1"><input type="checkbox" id="x1" data-x="Polaroid set"><span>Polaroid set</span></label>
             <label class="chk" for="x2"><input type="checkbox" id="x2" data-x="Balloon bouquet"><span>Balloon bouquet</span></label>
             <label class="chk" for="x3"><input type="checkbox" id="x3" data-x="Photo corner"><span>Photo corner</span></label>
           </fieldset>
@@ -811,6 +831,7 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
             <p><b>Customised gifts start with a 50% advance.</b> <span id="advAmt"></span></p>
             <p>We confirm the price on WhatsApp, you pay the advance, and we start making it. The rest is due when it's handed over.</p>
           </div>
+          <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Leave this empty<input id="hp" type="text" tabindex="-1" autocomplete="off"></label>
           <label for="obs">What are they obsessed with?
             <textarea id="obs" placeholder="Bikes, a film, one colour, an inside joke"></textarea>
           </label>
@@ -820,7 +841,7 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
           </div>
           <div class="out">
             <a class="btn" id="wa" href="#book" target="_blank" rel="noopener" hidden>Send on WhatsApp <span class="ar" aria-hidden="true">&rarr;</span></a>
-            <button class="btn sec2" type="submit" id="copy">Copy message</button>
+            <button class="btn sec2" type="button" id="copy">Copy message</button>
             <span class="status" id="status" role="status"></span>
           </div>
           <div class="next" id="next" hidden>
@@ -837,7 +858,8 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
       <h2 data-rv>Questions people ask</h2>
       <div class="drawer" id="drawer">
         <div class="fc open" style="--i:0"><span class="tab" aria-hidden="true">Booking</span><button class="fq" type="button" aria-expanded="true" aria-controls="a0" id="q0">How far ahead should I book?<span class="pm" aria-hidden="true"></span></button><div class="fa" id="a0" role="region" aria-labelledby="q0"><div><p>At least 3 days for decor and a week for gifts. For a weekend birthday, book earlier. We take a limited number of setups each week so every one gets full attention.</p></div></div></div>
-        <div class="fc" style="--i:1"><span class="tab" aria-hidden="true">Cancelling</span><button class="fq" type="button" aria-expanded="false" aria-controls="a1" id="q1">What if I need to cancel?<span class="pm" aria-hidden="true"></span></button><div class="fa" id="a1" role="region" aria-labelledby="q1"><div><p>The 50% advance is refundable until 48 hours before the date. After that we've already bought the materials, so it isn't.</p></div></div></div>
+        <div class="fc" style="--i:1"><span class="tab" aria-hidden="true">Cancelling</span><button class="fq" type="button" aria-expanded="false" aria-controls="a1" id="q1">What if I need to cancel?<span class="pm" aria-hidden="true"></span></button><div class="fa" id="a1" role="region" aria-labelledby="q1"><div><!-- TODO(policy): gifts are made 3 to 5 days ahead, so a 48-hour refund window does not fit them. Decide a gift rule (e.g. refundable until work starts) and say it here. -->
+<p>The 50% advance is refundable until 48 hours before the date. After that we've already bought the materials, so it isn't.</p></div></div></div>
         <div class="fc" style="--i:2"><span class="tab" aria-hidden="true">Themes</span><button class="fq" type="button" aria-expanded="false" aria-controls="a2" id="q2">Can I pick my own theme?<span class="pm" aria-hidden="true"></span></button><div class="fa" id="a2" role="region" aria-labelledby="q2"><div><p>Yes, that's the point. Tell us what they love and we design around it. A custom theme costs the same as one of ours.</p></div></div></div>
         <div class="fc" style="--i:3"><span class="tab" aria-hidden="true">Cities</span><button class="fq" type="button" aria-expanded="false" aria-controls="a3" id="q3">Do you work outside Chennai?<span class="pm" aria-hidden="true"></span></button><div class="fa" id="a3" role="region" aria-labelledby="q3"><div><p>Decor is Chennai only for now. Gifts will ship across India soon. Message us and we'll tell you what's possible for your city.</p></div></div></div>
         <div class="fc" style="--i:4"><span class="tab" aria-hidden="true">Budget</span><button class="fq" type="button" aria-expanded="false" aria-controls="a4" id="q4">My budget is smaller. What can you do?<span class="pm" aria-hidden="true"></span></button><div class="fa" id="a4" role="region" aria-labelledby="q4"><div><p>Tell us the number. A single wall, a polaroid set or a chart board can still make the day, and we'll say plainly what fits.</p></div></div></div>
@@ -1017,9 +1039,21 @@ if(FINE){
   window.addEventListener('pointermove', function(e){ if(!down) return; var dx = e.clientX - sx; if(Math.abs(dx) > 4){ moved = true; row.classList.add('drag'); } row.scrollLeft = sl - dx; });
   window.addEventListener('pointerup', function(){ if(!down) return; down = false; row.classList.remove('drag'); if(moved){ var m = row.querySelector('.mo'), w = m.offsetWidth + 32; row.scrollTo({left: Math.round(row.scrollLeft / w) * w, behavior:'smooth'}); } });
 }
+/* every looping clip gets a pause button (WCAG 2.2.2); a clip the visitor paused stays paused */
+document.querySelectorAll('video').forEach(function(v){
+  var box = v.parentElement; if(!box) return;
+  if(getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'vpause'; b.setAttribute('aria-label', 'Pause video'); b.textContent = '\u275A\u275A';
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(v.paused){ v.dataset.userPaused = ''; var p = v.play(); if(p && p.catch) p.catch(function(){}); b.textContent = '\u275A\u275A'; b.setAttribute('aria-label', 'Pause video'); }
+    else { v.dataset.userPaused = '1'; v.pause(); b.textContent = '\u25B6'; b.setAttribute('aria-label', 'Play video'); }
+  });
+  box.appendChild(b);
+});
 /* the reveal clip plays only while it is on screen */
 if('IntersectionObserver' in window){
-  var vio = new IntersectionObserver(function(es){ es.forEach(function(en){ var v = en.target; if(en.isIntersecting && !RM){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else { v.pause(); } }); }, {threshold:.25});
+  var vio = new IntersectionObserver(function(es){ es.forEach(function(en){ var v = en.target; if(en.isIntersecting && !RM && v.dataset.userPaused !== '1'){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else { v.pause(); } }); }, {threshold:.25});
   document.querySelectorAll('video').forEach(function(v){ vio.observe(v); });
 }
 
@@ -1061,13 +1095,26 @@ var PACKAGE_PRICE = {
   'Chart board': 0,
   'Hand-painted T-shirt': 0,
   'Scrapbook': 0,
+  'Memory box': 0,
   'Gift hamper': 0,
   'Gift box with a letter': 0,
   'Themed bouquet': 0,
   'Photo Ferris wheel': 0,
   'Polaroid tree': 0
 };
-var EXTRA_PRICE = {'Polaroid set': 0, 'Balloon bouquet': 0, 'Photo corner': 0};
+var EXTRA_PRICE = {'Balloon bouquet': 0, 'Photo corner': 0};
+/* TODO(prices): starting prices shown on the site as "from ₹X". 0 hides it. Filling these in is the
+   single biggest thing you can do for bookings: people who can't guess a price range rarely ask.
+   They only change what the page shows; quotes still come on WhatsApp. */
+var FROM_PRICE = {
+  'Decor Basic': 0, 'Decor Signature': 0, 'Full event': 0,
+  'Polaroid set': 0, 'Chart board': 0, 'Hand-painted T-shirt': 0, 'Scrapbook': 0, 'Memory box': 0,
+  'Gift hamper': 0, 'Gift box with a letter': 0, 'Themed bouquet': 0, 'Photo Ferris wheel': 0, 'Polaroid tree': 0,
+  'Balloon bouquet': 0, 'Photo corner': 0
+};
+/* TODO(reviews): short customer quotes. The "What people said" section appears once this has entries.
+   Example: {quote: 'She cried. In the good way.', name: 'Ananya', what: 'Rooftop surprise, 20th'} */
+var TESTIMONIALS = [];
 /* Customised gifts are made to order: this share of the price is asked for before work starts. */
 var GIFT_ADVANCE = 0.5;
 /* Slots already taken by a confirmed decor setup. Format 'YYYY-MM-DD|Morning' (or Afternoon, Evening).
@@ -1093,7 +1140,7 @@ function estimate(){
   var base = PACKAGE_PRICE[el.pkg.value] || 0, ex = extras(), add = ex.reduce(function(t,k){ return t + (EXTRA_PRICE[k]||0); }, 0);
   return {base:base, add:add, total:base + add, quote:base + add === 0};
 }
-function isGift(){ return /^(Polaroid set|Chart board|Hand-painted T-shirt|Scrapbook|Gift hamper|Gift box|Themed bouquet|Photo Ferris wheel|Polaroid tree)/.test(el.pkg.value); }
+function isGift(){ return /^(Polaroid set|Chart board|Hand-painted T-shirt|Scrapbook|Memory box|Gift hamper|Gift box|Themed bouquet|Photo Ferris wheel|Polaroid tree)/.test(el.pkg.value); }
 function advance(){ var e = estimate(); return isGift() && !e.quote ? Math.ceil(e.total * GIFT_ADVANCE) : 0; }
 function advanceLine(){
   if(!isGift()) return '';
@@ -1187,8 +1234,9 @@ wa.addEventListener('click', function(ev){
   if(window.__burst){ var r = wa.getBoundingClientRect(); window.__burst(r.left + r.width/2, r.top, 140, Math.PI*1.5, 14); }
 });
 
-f.addEventListener('submit', function(e){
-  e.preventDefault();
+/* Enter in a field must not copy or send anything */
+f.addEventListener('submit', function(e){ e.preventDefault(); });
+document.getElementById('copy').addEventListener('click', function(){
   var m = build();
   function done(ok){
     status.textContent = ok ? 'Copied. Paste it into WhatsApp or an Instagram message.' : 'Select the message above and copy it.';
@@ -1203,8 +1251,29 @@ f.addEventListener('submit', function(e){
   } else { done(false); }
 });
 
+document.querySelectorAll('[data-from]').forEach(function(b){
+  var v = FROM_PRICE[b.getAttribute('data-from')] || 0;
+  if(v){ b.textContent = 'from ' + inr(v); } else { b.remove(); }
+});
+document.querySelectorAll('[data-extra]').forEach(function(a){
+  a.addEventListener('click', function(){
+    var box = boxes.filter(function(b){ return b.getAttribute('data-x') === a.getAttribute('data-extra'); })[0];
+    if(box){ box.checked = true; refresh(); }
+    if(window.__burst){ var r = a.getBoundingClientRect(); window.__burst(r.left + 60, r.top + 20, 40, Math.PI*1.4, 9); }
+  });
+});
+(function(){
+  var sec = document.getElementById('said'), list = document.getElementById('saidList');
+  if(!sec || !TESTIMONIALS.length) return;
+  TESTIMONIALS.forEach(function(t){
+    var fig = document.createElement('figure'), q = document.createElement('blockquote'), c = document.createElement('figcaption');
+    q.textContent = '\u201C' + t.quote + '\u201D'; c.textContent = t.name + (t.what ? ', ' + t.what : '');
+    fig.appendChild(q); fig.appendChild(c); list.appendChild(fig);
+  });
+  sec.hidden = false;
+})();
 var today = new Date(); today.setDate(today.getDate() + 3);
-try { el.date.min = today.toISOString().slice(0,10); } catch(e){}
+try { el.date.min = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0'); } catch(e){}
 refresh();
 </script>
 <script>
@@ -1223,6 +1292,7 @@ refresh();
   var sent = '';
   wa.addEventListener('click', function(){
     if(!ready()) return;
+    var hp = document.getElementById('hp'); if(hp && hp.value) return;   /* bots fill the hidden field */
     var base = PACKAGE_PRICE[el.pkg.value] || 0, ex = extras();
     var add = ex.reduce(function(t,k){ return t + (EXTRA_PRICE[k]||0); }, 0);
     var row = {
@@ -1245,14 +1315,21 @@ refresh();
   });
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" integrity="sha384-jqpi9VmOdhyLoLURgjCn7EpnG9BbnHW57ibIZoeaIU+erWDH3k8fQQg0xH2ySjnw" crossorigin="anonymous"></script>
 <script src="scenes/stage.js"></script>
 <script src="scenes/reveal.js"></script>
 <script>if(window.Stage){ Stage.smooth(); Stage.init(); }</script>
 <script src="js/garland.js"></script>
-<script type="module" src="js/balloons.js"></script>
-<script type="module" src="js/wheel.js"></script>
+<script type="module">
+/* three.js is only downloaded when it is used: balloons on wide screens, the wheel when it nears the screen */
+if (matchMedia('(min-width: 900px)').matches) import('./js/balloons.js');
+const ws = document.getElementById('wheelStage');
+if (ws && 'IntersectionObserver' in window) {
+  const wio = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { wio.disconnect(); import('./js/wheel.js'); } }, { rootMargin: '600px 0px' });
+  wio.observe(ws);
+} else { import('./js/wheel.js'); }
+</script>
 </body>
 </html>

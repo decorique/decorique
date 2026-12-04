@@ -60,7 +60,7 @@ details{margin-bottom:18px}summary{cursor:pointer;color:var(--gold)}
 <section id="app" hidden>
   <div class="top"><div><h1>Decorique Order Log</h1><p class="sub" id="who"></p></div><button class="btn ghost sm" id="out">Sign out</button></div>
   <div class="kpis">
-    <div class="k"><span>New</span><b id="kn">0</b></div>
+    <div class="k"><span>Leads</span><b id="kn">0</b></div>
     <div class="k"><span>Confirmed</span><b id="kc">0</b></div>
     <div class="k"><span>Done</span><b id="kd">0</b></div>
     <div class="k"><span>Booked value</span><b id="kv">₹0</b></div>
@@ -99,11 +99,12 @@ details{margin-bottom:18px}summary{cursor:pointer;color:var(--gold)}
       <p class="msg" id="pwmsg" role="status" style="margin:0"></p>
     </form>
   </details>
+  <p class="sub" style="margin:0 0 12px">A lead is saved when someone taps "Send on WhatsApp" on the site, even if they never press send. Only confirm it once their WhatsApp message has arrived. Set the amount when you quote, so Booked value adds up.</p>
   <div class="tabs" id="tabs"></div>
   <div class="list" id="list"></div>
 </section>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
 <script>
 var SB_URL='https://cbkzelyrgxfazcqwunqu.supabase.co', SB_KEY='sb_publishable_x1g9tEmAtugyn85r9xyt4w_xFBeWxOJ';
 /* Who may open this page is decided by the team_members table in Supabase (see sql/team.sql), not by this file. */
@@ -153,7 +154,7 @@ function render(){
   var c=function(s){return rows.filter(function(x){return x.status===s}).length};
   $('kn').textContent=c('new');$('kc').textContent=c('confirmed');$('kd').textContent=c('done');
   $('kv').textContent=inr(rows.filter(function(x){return x.status==='confirmed'||x.status==='done'}).reduce(function(t,x){return t+(x.est_total||0)},0));
-  var T=[['new','New'],['confirmed','Confirmed'],['done','Done'],['cancelled','Cancelled'],['all','All']];
+  var T=[['new','Leads'],['confirmed','Confirmed'],['done','Done'],['cancelled','Cancelled'],['all','All']];
   $('tabs').innerHTML=T.map(function(t){return '<button data-f="'+t[0]+'" class="'+(filter===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
   var list=rows.filter(function(x){return filter==='all'||x.status===filter});
   $('list').innerHTML=list.length?list.map(card).join(''):'<p class="empty">Nothing here yet.</p>';
@@ -163,12 +164,18 @@ function card(x){
   if(x.status==='new')a.push(['confirmed','Confirm'],['cancelled','Cancel']);
   if(x.status==='confirmed')a.push(['done','Mark done'],['cancelled','Cancel']);
   if(x.status==='done'||x.status==='cancelled')a.push(['new','Reopen']);
-  return '<article class="card"><div class="row"><h3>'+esc(x.customer_name)+(x.birthday_person?' <small style="font:400 14px var(--body);color:var(--mute)">for '+esc(x.birthday_person)+'</small>':'')+'</h3><span class="pill '+x.status+'">'+x.status+'</span></div>'+
+  return '<article class="card"><div class="row"><h3>'+esc(x.customer_name)+(x.birthday_person?' <small style="font:400 14px var(--body);color:var(--mute)">for '+esc(x.birthday_person)+'</small>':'')+'</h3><span class="pill '+x.status+'">'+(x.status==='new'?'lead':x.status)+'</span></div>'+
   '<div class="meta"><b>'+fmt(x.event_date)+'</b>'+(x.slot?' · '+esc(x.slot):'')+(x.area?' · '+esc(x.area):'')+'</div>'+
   '<div class="meta"><b>'+esc(x.package||'Not sure yet')+'</b>'+(x.extras?' + '+esc(x.extras):'')+' · <b>'+inr(x.est_total)+'</b>'+(x.is_decor?' · blocks slot when confirmed':'')+'</div>'+
   (x.notes?'<div class="meta">“'+esc(x.notes)+'”</div>':'')+
+  '<form data-amt="'+x.id+'" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="meta" style="display:flex;gap:8px;align-items:center">Amount ₹<input name="v" type="number" min="0" max="100000" inputmode="numeric" value="'+(x.est_total||'')+'" style="width:130px;padding:8px"></label><button class="btn sm ghost" type="submit">Save amount</button></form>'+
   '<div class="acts">'+a.map(function(b){return '<button class="btn sm'+(b[0]==='cancelled'?' ghost':'')+'" data-id="'+x.id+'" data-s="'+b[0]+'">'+b[1]+'</button>'}).join('')+'<button class="btn sm ghost" data-del="'+x.id+'">Delete</button></div></article>';
 }
+$('list').addEventListener('submit',async function(e){
+  var f=e.target,id=f.getAttribute('data-amt');if(!id)return;e.preventDefault();
+  var v=f.v.value===''?null:Math.max(0,Math.min(100000,parseInt(f.v.value,10)||0));
+  var r=await sb.from('bookings').update({est_total:v}).eq('id',id);if(r.error)alert(r.error.message);load();
+});
 $('tabs').addEventListener('click',function(e){var f=e.target.getAttribute('data-f');if(f){filter=f;render()}});
 var pendingDel='';
 $('list').addEventListener('click',async function(e){
