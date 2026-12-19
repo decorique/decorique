@@ -803,7 +803,10 @@ html.js .reveal.is-live .rv-line{position:absolute;z-index:3;left:var(--m);botto
               <select id="slot"><option>Morning</option><option selected>Afternoon</option><option>Evening</option></select>
             </label>
           </div>
-          <label for="area">Area in Chennai<input id="area" type="text" placeholder="Ramapuram"></label>
+          <div class="row2">
+            <label for="area">Area in Chennai<input id="area" type="text" placeholder="Ramapuram"></label>
+            <label for="phone">Your WhatsApp number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210"></label>
+          </div>
           <p id="clash" hidden role="status"></p>
           <label for="pkg">Package
             <select id="pkg">
@@ -1317,13 +1320,16 @@ refresh();
       extras: ex.join(', ').slice(0,200) || null,
       notes: ((isGift() ? '[' + advanceLine() + '] ' : '') + (el.obs.value || '').trim()).slice(0,1000) || null,
       est_total: Math.min(100000, base + add),
+      phone: (function(){ var p = document.getElementById('phone'), d = p ? p.value.replace(/\D/g, '') : ''; return d.length >= 10 ? p.value.trim().slice(0,20) : null; })(),
       is_decor: /^(Decor|Full event)/.test(el.pkg.value),
       status: 'new'
     };
     var sig = JSON.stringify(row);
     if(sig === sent) return;           /* same booking tapped twice: save once */
     sent = sig;
-    fetch(SB_URL + '/rest/v1/bookings', {method:'POST', headers:Object.assign({'Prefer':'return=minimal'}, H), body:sig, keepalive:true}).catch(function(){ sent = ''; });
+    var post = function(b){ return fetch(SB_URL + '/rest/v1/bookings', {method:'POST', headers:Object.assign({'Prefer':'return=minimal'}, H), body:b, keepalive:true}); };
+    /* older databases have no phone column yet: retry once without it so the lead is never lost */
+    post(sig).then(function(r){ if(!r.ok && r.status === 400 && row.phone !== undefined){ var r2 = Object.assign({}, row); delete r2.phone; return post(JSON.stringify(r2)); } }).catch(function(){ sent = ''; });
   });
 })();
 </script>
