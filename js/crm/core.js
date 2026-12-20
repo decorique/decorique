@@ -92,6 +92,7 @@ async function loadAll(){
     paidBy={};payments.forEach(function(p){paidBy[p.booking_id]=(paidBy[p.booking_id]||0)+p.amount});
     custById={};customers.forEach(function(c){custById[c.id]=c});
     if(window.v3Load)await v3Load();
+    if(window.catLoad)await catLoad();
     $('stamp').textContent=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
     fillLists();renderAll();
     if($('dlg').open&&editing){var x=byId(editing.id);if(x){editing=x;renderOrderExtras()}}
@@ -122,7 +123,7 @@ document.addEventListener('visibilitychange',function(){if(idle())loadAll()});
 $('refresh').addEventListener('click',loadAll);
 
 /* ---------- navigation ---------- */
-var VIEWS=['overview','myday','inbox','pipeline','orders','setups','customers','tasks','money','stock','activity','team','settings'];
+var VIEWS=['overview','myday','inbox','pipeline','orders','setups','customers','tasks','money','stock','catalogue','activity','team','settings'];
 function go(v){
   if(VIEWS.indexOf(v)<0)return;
   view=v;

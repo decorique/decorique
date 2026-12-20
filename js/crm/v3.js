@@ -152,7 +152,7 @@ function renderMyDay(){
       (bal?'<div class="qr">'+(pay?qrSvg(pay,3):'')+'<div><div class="meta">To collect: <b>'+inr(bal)+'</b>'+(paid(x)?' ('+inr(paid(x))+' already paid)':'')+'</div>'+(pay?'<div class="meta" style="font-size:12px">Customer scans this with any UPI app. Amount is filled in.</div>':'<div class="meta" style="font-size:12px">Add your UPI ID in Settings to show a pay QR here.</div>')+
         '<div class="inl" style="margin-top:6px"><button class="btn sm ghost" data-collect="'+esc(x.id)+'" data-m="UPI">Got '+inr(bal)+' by UPI</button><button class="btn sm ghost" data-collect="'+esc(x.id)+'" data-m="Cash">Got it in cash</button></div></div></div>':(x.est_total?'<div class="meta" style="color:var(--good)">Fully paid</div>':''))+
       '<div><div class="meta" style="display:flex;justify-content:space-between"><b>Checklist</b><span>'+(C.length?dn+' of '+C.length:'')+'</span></div>'+
-      (C.length?'<div class="prog"><i style="width:'+(dn/C.length*100)+'%"></i></div><div class="cl">'+C.map(function(c){return '<label><input type="checkbox" data-chk="'+c.id+'"'+(c.done?' checked':'')+'><span>'+esc(c.label)+'</span>'+(c.done?'<span class="by">'+esc(c.done_by||'')+' '+esc(ago(c.done_at))+'</span>':'')+'</label>'}).join('')+'</div>':'<button class="btn sm ghost" data-startcl="'+esc(x.id)+'" style="margin-top:6px">Start checklist</button>')+'</div>'+
+      (C.length?'<div class="prog"><i style="width:'+(dn/C.length*100)+'%"></i></div><div class="cl">'+C.map(function(c){return '<label><input type="checkbox" data-chk="'+c.id+'"'+(c.done?' checked':'')+'><span>'+esc(c.label)+'</span>'+(c.done?'<span class="by">'+esc(c.done_by||'')+' '+esc(ago(c.done_at))+'</span>':'')+'</label>'}).join('')+'</div>':'<button class="btn sm ghost" data-startcl="'+esc(x.id)+'" style="margin-top:6px">Start checklist</button>'+(window.catPicker?catPicker(x.id):''))+'</div>'+
       '<div><div class="meta"><b>Photos</b></div><div class="photos" id="ph-'+esc(x.id)+'"></div><label class="btn sm ghost upl" style="margin-top:6px">Add photos<input type="file" accept="image/*" multiple data-upl="'+esc(x.id)+'"></label></div>'+
     '</article>';
   }).join('');
@@ -510,7 +510,7 @@ $('pform').addEventListener('submit',function(e){
 /* ---------- search palette ---------- */
 var kSel=0,kItems=[];
 var ACTIONS=[['New order',function(){openOrder(null,{status:'confirmed'})}],['New lead',function(){openOrder(null,{status:'new'})}],['Paste a WhatsApp booking',function(){$('pasteBtn').click()}],['New customer',function(){openCustomer(null)}],['Switch light or dark',toggleTheme],['Export orders CSV',function(){$('csv').click()}],['Run autopilot now',function(){go('settings');$('autoRun').click()}]];
-var GOTO={overview:'Overview',myday:'My day',inbox:'Inbox',pipeline:'Pipeline',orders:'Orders',setups:'Setups',customers:'Customers',tasks:'Tasks',money:'Money',stock:'Stock',activity:'Activity',team:'Team',settings:'Settings'};
+var GOTO={overview:'Overview',myday:'My day',inbox:'Inbox',pipeline:'Pipeline',orders:'Orders',setups:'Setups',customers:'Customers',tasks:'Tasks',money:'Money',stock:'Stock',catalogue:'Catalogue',activity:'Activity',team:'Team',settings:'Settings'};
 function openPalette(){$('kq').value='';kSel=0;kSearch();$('kdlg').showModal();$('kq').focus()}
 function kSearch(){
   var qq=$('kq').value.trim().toLowerCase(),terms=qq.split(/\s+/).filter(Boolean),R=[];
