@@ -248,3 +248,21 @@ kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:5px;pad
 @media print{.bar,.tools,.banner{display:none}}
 .qr svg,.qpay svg{flex:none}
 @media (max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}#kbtn kbd{display:none}}
+
+/* catalogue */
+.catwrap{display:grid;gap:14px;grid-template-columns:280px 1fr;align-items:start}
+.catlist{display:flex;flex-direction:column;gap:6px;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.catc{display:flex;gap:10px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer}
+.catc.on{border-color:var(--gold);background:var(--panel2)}
+.catc img,.catc .ph0{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:var(--panel2)}
+.catc b{display:block;font-size:14px}.catc small{color:var(--mute);font-size:12px}
+.cathead{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+.cathead img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.catfacts{display:flex;flex-wrap:wrap;gap:8px}
+.catfacts span{background:var(--panel2);border-radius:8px;padding:6px 10px;font-size:13px}
+.catfacts small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.cattbl .cg th{background:var(--panel2);color:var(--gold);text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cattbl .cg span{color:var(--mute);margin-left:6px}
+@media (max-width:760px){.catwrap{grid-template-columns:1fr}.catlist{position:static;max-height:none;flex-direction:row;overflow-x:auto}.catc{flex:0 0 220px}.cathead{grid-template-columns:1fr}.cathead img{max-height:280px}.cattbl .cg{display:block}}
+@media (max-width:760px){.tbl.cattbl,.tbl.cattbl tbody,.tbl.cattbl thead{display:table-row-group}.tbl.cattbl{display:table;width:100%}.tbl.cattbl tr{display:table-row;border:0;padding:0;margin:0;background:none}.tbl.cattbl td,.tbl.cattbl th{display:table-cell;padding:8px 6px}.tbl.cattbl td::before{content:none}.tbl.cattbl .cg{display:table-row}}
+.cattbl{table-layout:fixed;width:100%}.cattbl thead th:nth-child(1){width:56px}.cattbl thead th:nth-child(2){width:72px}.cattbl .cg th{width:auto}

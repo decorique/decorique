@@ -8,7 +8,7 @@
 <script>try{if(localStorage.getItem('crm-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/crm.css?v=3">
+<link rel="stylesheet" href="css/crm.css?v=4">
 </head><body><div class="wrap">
 
 <section id="login" class="panel" hidden>
@@ -39,6 +39,7 @@
       <button data-v="tasks">Tasks<span class="n" id="nTasks"></span></button>
       <button data-v="money">Money</button>
       <button data-v="stock" class="v3">Stock<span class="n" id="nStock"></span></button>
+      <button data-v="catalogue">Catalogue</button>
       <button data-v="activity">Activity</button>
       <button data-v="team">Team</button>
       <button data-v="settings" class="v3">Settings</button>
@@ -227,6 +228,16 @@
     </form>
     <div class="tools"><input type="search" id="invQ" placeholder="Search stock" aria-label="Search stock"><label class="meta" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="invLow" style="width:auto"> Only low stock</label></div>
     <table class="tbl"><thead><tr><th>Item</th><th class="num">In stock</th><th class="num">Value</th><th>Used last 30 days</th><th>Change stock</th></tr></thead><tbody id="invTb"></tbody></table>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="v-catalogue" hidden>
+    <div class="banner" id="catWarn" hidden>These are the starting lists. To edit them, add setups and save changes for the whole team, run <b>sql/crm-catalogue.sql</b> once in Supabase, SQL Editor.</div>
+    <div class="tools"><input type="search" id="catQ" placeholder="Search setups or items, like: lanterns" aria-label="Search the catalogue"><button class="btn sm" type="button" id="catNew">Add a setup</button></div>
+    <div class="catwrap">
+      <div class="catlist" id="catList" aria-label="Setups"></div>
+      <div class="panel catdetail" id="catDetail"></div>
+    </div>
   </section>
 
   <!-- SETTINGS -->
@@ -470,5 +481,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
 <script src="js/vendor/qrcode.js?v=1.4.4"></script>
 <script src="js/crm/core.js?v=3"></script>
-<script src="js/crm/v3.js?v=3"></script>
+<script src="js/crm/v3.js?v=4"></script>
+<script src="js/crm/catalogue.js?v=1"></script>
 </body></html>
